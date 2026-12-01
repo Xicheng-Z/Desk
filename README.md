@@ -1,14 +1,28 @@
 # Desk
 
+作者：**zxc** · Windows x64 测试版
 本软件自带的脚本适配于北金科(前北京工商大学嘉华学院)的网课网址，其余网站可能无法运行，需更换脚本
+
+[前往 Releases 下载](../../releases)
 
 Desk 是一款 Windows 浏览器工作台。每个窗口独立保存登录状态，可在主界面打开多个窗口、查看网页缩略图，也可以为指定站点配置本地用户脚本。
 
 ## 开始使用
 
-1. 下载 Windows x64 ZIP，**完整解压**到一个文件夹。
-2. 双击 `Desk.exe`。需要 Windows 10/11 x64、Microsoft Edge WebView2 Runtime 和 .NET Framework 4.8。
+1. 在 [Releases](../../releases) 的 **Assets（附件）** 中下载 `Desk-Windows-x64-zxc.zip`，不要选 GitHub 自动生成的 `Source code (zip)`。下载后**完整解压**到一个文件夹。
+2. 双击 `Desk.exe`。在 Windows 10/11 x64 上，启动器会检测 WebView2 Runtime 和 .NET Framework 4.8 或更新版本。已装齐时直接打开，缺少时自动启动随包的微软官方在线安装程序。
 3. 在顶部输入网址，点「新建并打开」。点击实时截图可定位对应窗口；关闭后可在「窗口列表」重新打开。
+
+## 首次启动与依赖
+
+需要补装时，请保持联网；若 Windows 弹出管理员授权，请按系统提示处理。安装后会重新检查，依赖就绪才打开 Desk。若安装程序要求重启，Desk 会提示，但不会自动重启。
+
+* **`Desk.exe`**：启动入口，负责检测依赖并打开软件。
+* **`DeskApp.exe`**：软件本体，由启动器自动打开，不用手动运行。
+
+两个 EXE 和配套文件请留在同一个解压目录。Desk 自身未做代码签名，Windows 可能显示「未知发布者」；`zxc` 是作者标识，不是经 Windows 验证的签名发布者。
+
+Windows 11 出厂通常已包含这两项；Windows 10 1903 至 22H2 自带 .NET Framework 4.8，但 WebView2 不保证已装。详见 [微软的 .NET Framework 版本说明](https://learn.microsoft.com/en-us/dotnet/framework/install/on-windows-and-server) 和 [WebView2 分发说明](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)。
 
 ## 默认脚本
 
@@ -24,7 +38,7 @@ Desk 是一款 Windows 浏览器工作台。每个窗口独立保存登录状态
 
 ## 测试状态
 
-这是 Windows x64 测试包。已核对预置脚本内容和默认启用规则；本次版本尚未在 Windows 原生图形界面或真实课程站点验证。网页播放或跳转不代表平台已记录学习进度。压缩包内附校验清单及测试记录。
+这是 Windows x64 测试包。已核对预置脚本内容、默认启用规则、安装器哈希和依赖安装分支；本次版本尚未在缺依赖的 Windows 机器上验证完整安装，也未在真实课程站点验证。网页播放或跳转不代表平台已记录学习进度。压缩包内附校验清单及测试记录。
 
 ## 第三方组件
 
